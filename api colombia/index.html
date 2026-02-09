@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colombia - Departamentos y Sitios Turísticos</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS para el mapa -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">🇨🇴 Esencia Colombiana 🇨🇴</h1>
+            <p class="header-subtitle">Explora los departamentos más hermosos y sus tesoros naturales</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <button class="nav-btn active" data-section="colombia">Sobre Colombia</button>
+            <button class="nav-btn" data-section="mapa">Mapa Interactivo</button>
+            <button class="nav-btn" data-section="departamentos">Departamentos</button>
+            <button class="nav-btn" data-section="turisticos">Sitios Turísticos</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Loading Spinner -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Cargando información...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error" id="error" style="display: none;">
+                <p>⚠️ Error al cargar los datos. Por favor, intenta nuevamente.</p>
+            </div>
+
+            <!-- Sobre Colombia Section -->
+            <section class="section active" id="colombia-section">
+                <h2 class="section-title">Descubre Colombia</h2>
+                
+                <div class="colombia-hero">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h3 class="hero-subtitle">Un País de Mil Colores</h3>
+                            <p class="hero-description">
+                                Colombia es un país ubicado en la esquina noroccidental de América del Sur, 
+                                conocido por su rica biodiversidad, cultura vibrante y paisajes espectaculares 
+                                que van desde playas caribeñas hasta picos nevados andinos.
+                            </p>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">🏛️</div>
+                                <div class="stat-number">32</div>
+                                <div class="stat-label">Departamentos</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">👥</div>
+                                <div class="stat-number">52M+</div>
+                                <div class="stat-label">Habitantes</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🌍</div>
+                                <div class="stat-number">1.1M</div>
+                                <div class="stat-label">km² de territorio</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌿</div>
+                        <h3 class="feature-title">Biodiversidad Única</h3>
+                        <p class="feature-description">
+                            Colombia es el segundo país más biodiverso del mundo, hogar de más de 
+                            56,000 especies registradas. Desde el Amazonas hasta los páramos andinos, 
+                            alberga ecosistemas únicos que no encontrarás en ningún otro lugar.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">☕</div>
+                        <h3 class="feature-title">Café de Altura</h3>
+                        <p class="feature-description">
+                            El café colombiano es reconocido mundialmente por su calidad superior. 
+                            El Eje Cafetero, declarado Patrimonio de la Humanidad por la UNESCO, 
+                            produce algunos de los granos más aromáticos y suaves del planeta.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎭</div>
+                        <h3 class="feature-title">Cultura Vibrante</h3>
+                        <p class="feature-description">
+                            Desde el Carnaval de Barranquilla hasta la Feria de Cali, Colombia 
+                            celebra su diversidad cultural con festivales coloridos, música contagiosa 
+                            como la cumbia y el vallenato, y una gastronomía única en cada región.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🏖️</div>
+                        <h3 class="feature-title">Dos Océanos</h3>
+                        <p class="feature-description">
+                            Colombia es el único país de Sudamérica con costas en el Océano Pacífico 
+                            y el Mar Caribe. Desde las playas de arena blanca de San Andrés hasta 
+                            el Parque Tayrona, ofrece paisajes costeros incomparables.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🏔️</div>
+                        <h3 class="feature-title">Cordillera de los Andes</h3>
+                        <p class="feature-description">
+                            La cordillera de los Andes atraviesa Colombia en tres ramales, creando 
+                            valles fértiles, ciudades en las montañas y picos nevados como la Sierra 
+                            Nevada de Santa Marta, la montaña costera más alta del mundo.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🦜</div>
+                        <h3 class="feature-title">Paraíso de Aves</h3>
+                        <p class="feature-description">
+                            Con más de 1,900 especies de aves, Colombia es el país con mayor 
+                            diversidad de aves en el mundo. Observadores de todo el planeta visitan 
+                            nuestros bosques para avistar especies endémicas y coloridas.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="colombia-quote">
+                    <div class="quote-icon">"</div>
+                    <p class="quote-text">
+                        Colombia es pasión, es naturaleza desbordante, es cultura que late en cada esquina. 
+                        Es un país que te abraza con su calidez y te sorprende con su magia.
+                    </p>
+                    <div class="quote-author">- El corazón de América del Sur</div>
+                </div>
+            </section>
+
+            <!-- Mapa Interactivo Section -->
+            <section class="section" id="mapa-section">
+                <h2 class="section-title">Mapa Interactivo de Colombia</h2>
+                
+                <div class="map-container">
+                    <div class="map-info">
+                        <div class="map-legend">
+                            <h3 class="legend-title">🗺️ Explora el Mapa</h3>
+                            <p class="legend-description">
+                                Haz clic en los marcadores para descubrir información sobre cada departamento 
+                                y sus principales sitios turísticos.
+                            </p>
+                            <div class="legend-items">
+                                <div class="legend-item">
+                                    <span class="legend-marker" style="background: #2B5F75;">📍</span>
+                                    <span>Departamentos</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-marker" style="background: #3D7D3D;">🏛️</span>
+                                    <span>Sitios Turísticos</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="map-stats">
+                            <div class="map-stat-item">
+                                <div class="map-stat-icon">🏛️</div>
+                                <div class="map-stat-value" id="dept-count">32</div>
+                                <div class="map-stat-label">Departamentos</div>
+                            </div>
+                            <div class="map-stat-item">
+                                <div class="map-stat-icon">📍</div>
+                                <div class="map-stat-value" id="places-count">0</div>
+                                <div class="map-stat-label">Lugares Marcados</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="map" class="interactive-map"></div>
+                </div>
+
+                <div class="map-regions">
+                    <h3 class="regions-title">Regiones Naturales de Colombia</h3>
+                    <div class="regions-grid">
+                        <div class="region-card" data-region="caribe">
+                            <div class="region-icon">🏖️</div>
+                            <h4 class="region-name">Caribe</h4>
+                            <p class="region-description">
+                                Playas paradisíacas, carnavales y cultura costeña
+                            </p>
+                        </div>
+                        <div class="region-card" data-region="andina">
+                            <div class="region-icon">⛰️</div>
+                            <h4 class="region-name">Andina</h4>
+                            <p class="region-description">
+                                Montañas, café y ciudades coloniales
+                            </p>
+                        </div>
+                        <div class="region-card" data-region="pacifica">
+                            <div class="region-icon">🌊</div>
+                            <h4 class="region-name">Pacífica</h4>
+                            <p class="region-description">
+                                Selva tropical, ballenas y biodiversidad
+                            </p>
+                        </div>
+                        <div class="region-card" data-region="amazonia">
+                            <div class="region-icon">🌳</div>
+                            <h4 class="region-name">Amazonía</h4>
+                            <p class="region-description">
+                                Selva amazónica y comunidades indígenas
+                            </p>
+                        </div>
+                        <div class="region-card" data-region="orinoquia">
+                            <div class="region-icon">🐎</div>
+                            <h4 class="region-name">Orinoquía</h4>
+                            <p class="region-description">
+                                Llanuras, ríos y cultura llanera
+                            </p>
+                        </div>
+                        <div class="region-card" data-region="insular">
+                            <div class="region-icon">🏝️</div>
+                            <h4 class="region-name">Insular</h4>
+                            <p class="region-description">
+                                Islas caribeñas con aguas cristalinas
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Departamentos Section -->
+            <section class="section" id="departamentos-section">
+                <h2 class="section-title">Departamentos de Colombia</h2>
+                <div class="cards-grid" id="departamentos-grid">
+                    <!-- Los datos se cargarán aquí dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Sitios Turísticos Section -->
+            <section class="section" id="turisticos-section">
+                <h2 class="section-title">Sitios Turísticos</h2>
+                <div class="cards-grid" id="turisticos-grid">
+                    <!-- Los datos se cargarán aquí dinámicamente -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 - Proyecto API Colombia</p>
+            <p>Datos obtenidos de <a href="https://api-colombia.com" target="_blank">API Colombia</a></p>
+            <p style="margin-top: 10px; opacity: 0.8;">🇨🇴 Hecho con amor por Colombia 🇨🇴</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS para el mapa -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
